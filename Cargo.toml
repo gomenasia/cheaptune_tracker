@@ -4,3 +4,18 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+embassy-executor  = { version = "0.6", features = ["arch-cortex-m", "executor-thread"] }
+embassy-rp        = { version = "0.3", features = ["rp2350", "time-driver"] }
+embassy-time      = { version = "0.3" }
+embassy-sync      = { version = "0.6" }
+cortex-m          = { version = "0.7", features = ["critical-section-single-core"] }
+cortex-m-rt       = { version = "0.7" }
+mipidsi           = { version = "0.8" }
+display-interface-spi = { version = "0.5" }
+fixed             = { version = "1.28" }
+panic-halt        = { version = "0.2" }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
